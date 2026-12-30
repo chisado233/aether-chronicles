@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aether-chronicles"
+version = "3.3.0"
+description = "Multi-AI High-Fantasy Civilization Evolution Simulation Engine with MVU Hard Ledger, 13 Worldview Physics Laws, Fog of War, Time-Travel Rollback, and Offline Interactive Atlas"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[project.scripts]
+aether-chronicles = "run_chronicle:main"
+
+[tool.setuptools.packages.find]
+include = ["civ_engine*", "participants*"]

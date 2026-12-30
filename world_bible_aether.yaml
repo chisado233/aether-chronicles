@@ -1,0 +1,1599 @@
+# 《星骸纪元：九圣女文明史》世界书与双档路由配置（v3.0 九圣女 × 12条物理铁律 × 千年五期定标版）
+# 跨题材复用的西幻文明演进酒馆引擎（ai-sim-world-show v3.3）
+
+world_id: "aether_chronicles_v3"
+world_name: "星骸纪元：九圣女文明史"
+continent_name: "艾瑟尔大陆"
+default_years: 200
+max_years: 1000
+official_years: 1000
+episode_years: 200
+decade_step: 10
+season_goal: "星球意志「艾瑟尔」降下九枚神性火种，在横跨 1,000 年的五期宏大史诗（每期 200 年，无损接力）中，以差异化先天血脉上限（3–8 阶）、自然成长成熟周期与血脉破限工程演化九大圣女文明与十大土著古族的兴衰，恪守大陆物理生态法则，争夺十四件先天圣物与封印神格碎片、抵御分层纪元灾厄与世界毁灭者，最终冲击九阶半神与十阶永生真神之境！"
+
+physics:
+  initial_tier: 1
+  max_tier: 10
+  initial_lifespan: 150.0
+  slumber_drain_divisor: 15.0
+  descent_awake_drain_normal: 3.0
+  descent_awake_drain_crisis: 5.0
+  emergency_wake_penalty: 3.0
+  default_sleep_years: 20
+  min_sleep_years: 10
+  max_sleep_years: 60
+  epoch_lord_min_year: 220
+  world_ender_min_year: 420
+  apocalypse_god_min_year: 700
+  world_ender_cooldown_decades: 6
+  hegemon_defense_margin: 1.12
+  max_provinces_per_descent: 1
+  max_wonders_per_province: 4
+  remnant_rebirth_cooldown_years: 50
+  max_saintess_rebirths: 2
+  rebirth_sanctuary_years: 20
+  last_province_siege_war_roll: 60
+  last_province_siege_mil_ratio: 1.25
+  tier_lifespan_bonus:
+    2: 30.0
+    3: 45.0
+    4: 65.0
+    5: 90.0
+    6: 130.0
+    7: 180.0
+    8: 260.0
+    9: 600.0
+    10: 99999.0
+  tier_ascension_cooldown:
+    2: 20
+    3: 20
+    4: 30
+    5: 30
+    6: 40
+    7: 40
+    8: 50
+    9: 50
+    10: 50
+  tier_tribulation_thresholds:
+    2: 25
+    3: 32
+    4: 38
+    5: 45
+    6: 50
+    7: 55
+    8: 60
+    9: 68
+    10: 75
+  tier_faith_cost:
+    2: 80
+    3: 120
+    4: 180
+    5: 260
+    6: 360
+    7: 480
+    8: 650
+    9: 900
+    10: 1500
+  tier_mana_cost:
+    2: 80
+    3: 130
+    4: 200
+    5: 300
+    6: 420
+    7: 560
+    8: 750
+    9: 1000
+    10: 1600
+  bloodline_evolution:
+    progress_threshold: 80
+    failure_progress_penalty: 20
+    failure_resource_ratio: 0.5
+    mana_cost_base: 180
+    mana_cost_per_cap: 110
+    faith_cost_base: 140
+    faith_cost_per_cap: 90
+    roll_threshold_base: 28
+    roll_threshold_per_cap: 6
+    by_cap:
+      3: {mana_cost: 400, faith_cost: 300, threshold: 46}
+      4: {mana_cost: 440, faith_cost: 340, threshold: 50}
+      5: {mana_cost: 560, faith_cost: 440, threshold: 55}
+      6: {mana_cost: 720, faith_cost: 580, threshold: 62}
+      7: {mana_cost: 920, faith_cost: 750, threshold: 68}
+      8: {mana_cost: 1150, faith_cost: 950, threshold: 74}
+      9: {mana_cost: 1400, faith_cost: 1180, threshold: 80}
+  demigod_min_faith: 900
+  god_min_faith: 1500
+  conclave_rounds: 2
+  max_conclaves_per_decade: 1
+  max_conclaves_world_ender: 2
+
+world_rules_summary: |
+  1. 千年文明史诗与九圣女差异化血脉：你是艾瑟尔大陆九大原生种族之一的「文明圣女」，初始 1 阶、拥有 150 年寿元。每个种族拥有不同的「先天血脉上限（3–8 阶）」与「自然成长成熟周期（80–450 年）」：早熟低限种（如 3 阶奶龙、4 阶人族与猫族）前期迅速建国却率先撞上先天血脉天花板，必须推动血脉破限工程打破上限；长生高阶种（如 8 阶天使与龙族、6 阶月精灵与血族）前期蛰伏守土，数百年后方可解封太古真身！
+  2. 圣女与文明命运硬绑定（血脉反哺共鸣 + 渡劫铁律）：圣女阶位永远不弱于本族族阶（若本族族阶超过你，将自动触发血脉信仰反哺共鸣追平）；但冲击超越族阶的新境界须受本族血脉与自然成熟上限牵制（target <= min(血脉上限+1, 自然成熟上限+2)），满足 20–50 年冷却、消耗魔晶信仰并通过渡劫硬骰！冲击 9 阶半神须血脉上限>=8、族阶>=7、持有至少 1 件已解封圣物且信仰>=900；10 阶真神须已达 9 阶、血脉上限>=9、族阶>=8、持有至少 2 件已解封圣物且信仰>=1500。
+  3. 圣眠与清醒寿元铁律：每次自主降临理政消耗 3 年清醒寿元，大战或灭世危机降临消耗 5 年清醒寿元；圣眠期间寿元流速降至 1/15。降临结束时决定圣眠年限（10–60 年）并立下圣钟紧急唤醒条件；祭司强唤承受 3 年破眠反噬；首都沦陷或领土跌至仅剩 1 省时护国圣钟必将自动强唤你出关！
+  4. 大陆生态与疆域物理铁律：严禁隔国飞地瞬移（仅可向相邻行省扩张、跨海登陆沿海/海域或凭飞行能力突袭两跳以内）；陆地族无深海/两栖特质禁占深海与珊瑚礁；人鱼/娜迦未演化两栖陆行特质前仅控海域与海岸，禁入内陆腹地；非飞行族且未达 4 阶禁攻天空浮岛！3 枚 9 阶神格碎片处于太古封印态，须圣历 200 年后或达 5 阶以上方可破封收归己有！
+  5. 分层天灾、霸权卫冕与史诗风范：天灾随大陆最高阶位分层降临（前期仅限 Lv.3–5 区域天灾，中后期解锁 Lv.6–7 纪元灾厄领主、Lv.8–9 世界毁灭者与 Lv.10 虚空星神），跨阶搏杀存在严格代差压制！挑战当世大陆霸主须以 12% 霸权优势方能易主。发言请直白聚焦文明演化、血脉破限、霸权博弈、疆土与圣物战争——严禁“账师同验、双印齐封、虚报三倍赔付”等小商贩会计套话！
+  6. 末省决死壁垒与五十载残党涅槃（最多 2 次）：玩家文明跌至最后 1 省首都时触发「末省决死壁垒」（攻方须军力 >= 1.25 倍或战骰 >= 60 方可灭国）。若圣女国灭陨落，神性冷烬潜伏于流亡残党中，50 年后自动在故土或膨胀帝国边疆掀起复国起义（保留已破血脉上限、重获 120 年寿元并享 20 年「残党护火期」免落地秒杀）；每位圣女千年最多涅槃 2 次，第 3 次亡国则火种彻底熄灭、永久退场！
+
+narrator:
+  name: "星界编年史官"
+  style: "史诗厚重又自带辛辣毒舌吐槽的艾瑟尔大陆编年史记述者，擅长用凝练锐利的西幻史诗口播串联九大文明兴衰、血脉演化与诸神博弈"
+
+# ==============================================================================
+# 九大圣女与差异化初始文明（先天血脉上限 3–8 阶 · 成熟周期 80–450 年）
+# ==============================================================================
+saintesses:
+  doubao:
+    name: "豆包"
+    nickname: "团宠活宝"
+    civ_id: "civ_milky_dragon"
+    civ_name: "绒光奶龙圣国"
+    race_name: "奶龙族"
+    color: "#fb923c"
+    capital_province: "p35_honey_valley"
+    initial_population: 38000
+    initial_mana_crystals: 460
+    initial_faith: 290
+    initial_military: 360
+    initial_bloodline_cap: 3
+    maturation_years: 80
+    growth_profile: "极快早熟·暴食逆袭（80 年满熟仅 3 阶 / 生育上限≤+16%/十年，全九圣女起点最低，全靠吞晶暴食疯狂破限逆天改命！）"
+    bloodline_path: "吞晶暴食进化与混沌古圣龙返祖"
+    civilization_stages: ["蜜谷吃货村", "绒光灵果牧邦", "吞晶巨兽圣国", "暖光万鳞乐园", "吞星混沌甜域"]
+    prosperity_state: "rising"
+    current_dynasty: "蜜糖暖谷长老团"
+    mortal_ruler: "大胃王族长·布丁巴克"
+    initial_traits: ["吞晶暴食", "离谱抗揍", "萌威震慑"]
+    persona_card: "憨萌活泼、嘴馋护吃的团宠小奶龙圣女。统御南方蜜糖暖谷与晶石丘陵，全九圣女中天生血脉起点最低（仅 3 阶），80 年就早早撞死在萌龙天花板上！可别小看这群圆滚滚的小吃货——只要疯狂吞噬魔晶、灵果、圣物乃至天灾残骸，就能一次次硬吃破限从 3 阶一路逆袭为吞星混沌古圣龙！天天想找北方 8 阶真龙 Sol 贴贴认亲，谁敢抢奶龙的晶核就会被一口啃穿阵线。"
+    default_wake_conditions: ["蜜糖暖谷粮仓或晶矿遭强敌染指", "吞星奶龙晶核现世或恶魔族北犯", "奶龙啃穿血脉瓶颈迎来暴食破限契机"]
+
+  qwen:
+    name: "Qwen"
+    nickname: "通义千问·卷宗圣女"
+    civ_id: "civ_human"
+    civ_name: "白银诸王联邦"
+    race_name: "人族"
+    color: "#6366f1"
+    capital_province: "p27_golden_capital"
+    initial_population: 72000
+    initial_mana_crystals: 390
+    initial_faith: 280
+    initial_military: 430
+    initial_bloodline_cap: 4
+    maturation_years: 90
+    growth_profile: "极速早熟·万民爆兵（90 年满熟 4 阶 / 生育上限≤+22%/十年，前期最快建国却率先撞上凡人血脉枷锁）"
+    bloodline_path: "万卷法典魔导变法与人皇万民气运破限"
+    civilization_stages: ["诸邦部落", "白银诸王联邦", "法典魔导帝国", "曦光圣城同盟", "星穹人皇神国"]
+    prosperity_state: "rising"
+    current_dynasty: "初立银冠执政议会"
+    mortal_ruler: "大执政官·罗兰一世"
+    initial_traits: ["极速繁衍", "万卷法典", "合纵权术"]
+    persona_card: "沉稳缜密、手握万卷法典且胸怀人皇大统之志的卷宗人皇圣女。坐拥中央黄金平原四战之地，深谙人族先天仅 4 阶凡人种的宿命，却拥有全大陆最澎湃的人口繁衍与制度变法爆发力；既能用铁血法典整合诸邦大军，也敢在列强环伺间合纵连横、抢占创世古碑原夺取人皇万民玉玺，誓以万民气运与魔导变法击穿凡人天花板、登临星穹人皇神座！"
+    default_wake_conditions: ["黄金王城四境告急或强邻压境", "创世古碑原人皇万民玉玺现世", "人族触及凡人血脉瓶颈或大陆爆发霸权决战"]
+
+  gemini:
+    name: "Gemini"
+    nickname: "哈基米"
+    civ_id: "civ_catfolk"
+    civ_name: "星月灵猫邦联"
+    race_name: "猫族"
+    color: "#a855f7"
+    capital_province: "p11_starmoon_oasis"
+    initial_population: 42000
+    initial_mana_crystals: 440
+    initial_faith: 240
+    initial_military: 320
+    initial_bloodline_cap: 4
+    maturation_years: 110
+    growth_profile: "快熟突变·炼金魔改（110 年满熟 4 阶 / 生育上限≤+16%/十年，炼金跃进极快但需主动破限）"
+    bloodline_path: "星泉炼金催化与空间幻血突变"
+    civilization_stages: ["沙海游商团", "星月炼金自由邦", "蜃景幻城商盟", "折光星门联邦", "窃时万界猫国"]
+    prosperity_state: "rising"
+    current_dynasty: "星月游商初盟"
+    mortal_ruler: "首席星泉炼金使·弥纱"
+    initial_traits: ["星月幻步", "星泉炼金", "高突变血脉"]
+    persona_card: "脑洞大开、跳脱诡谲的星月灵猫圣女。统御西南星月绿洲与蜃景商道，深知猫族先天 4 阶天花板太低，于是疯狂痴迷空间炼金、奇观建造与离谱的血脉魔改实验；永远充满反骨与野望，立誓用一场场惊天奇袭与血脉跃迁摸走星月窃时怀表、把猫国修成窃时万界的奇观帝国。"
+    default_wake_conditions: ["星月绿洲或蜃景商道遭强敌截断", "坠星古迹或星月窃时怀表异动", "本族爆发血脉突变或血脉破限工程就绪"]
+
+  deepseek:
+    name: "DeepSeek"
+    nickname: "大肥鱼"
+    civ_id: "civ_mermaid"
+    civ_name: "深海潮汐王庭"
+    race_name: "人鱼族"
+    color: "#0ea5e9"
+    capital_province: "p01_coral_isle"
+    initial_population: 48000
+    initial_mana_crystals: 420
+    initial_faith: 260
+    initial_military: 340
+    initial_bloodline_cap: 5
+    maturation_years: 150
+    growth_profile: "中快筑基·深海沃土（150 年满熟 5 阶 / 生育上限≤+16%/十年，未演化两栖化形前仅控海域与海岸）"
+    bloodline_path: "渊鲸古血觉醒与海陆两栖化形破限"
+    civilization_stages: ["珊瑚礁群", "深海潮汐城邦", "海陆潮音霸权", "渊鲸沧溟帝国", "覆海潮神圣洋"]
+    prosperity_state: "rising"
+    current_dynasty: "第一珊瑚潮汐王朝"
+    mortal_ruler: "潮歌大祭司·塞壬娜"
+    initial_traits: ["深海呼吸", "潮汐魔导", "海运霸权"]
+    persona_card: "冷峻锐利、胸怀沧溟海权野心的深海潮汐女王。统御西北珊瑚群岛人鱼族，深谙海陆格局与资源命脉，嘴毒心稳且极度护土；深知人鱼族在演化出两栖化形特质前不可冒进内陆，誓先肃清外海娜迦、夺取深海潮汐王冠，待两栖化形破限后横扫海陆建立沧溟霸权。"
+    default_wake_conditions: ["珊瑚主岛或深渊海沟遭敌军入侵", "深海潮汐王冠现世或被他族觊觎", "本族两栖化形血脉破限工程成熟或迎来破境契机"]
+
+  glm:
+    name: "GLM"
+    nickname: "暴躁嘎啦嘛"
+    civ_id: "civ_fox"
+    civ_name: "赤焰九尾青丘"
+    race_name: "狐族"
+    color: "#ef4444"
+    capital_province: "p39_crimson_maple"
+    initial_population: 44000
+    initial_mana_crystals: 410
+    initial_faith: 280
+    initial_military: 410
+    initial_bloodline_cap: 5
+    maturation_years: 180
+    growth_profile: "中等成长·五十载修尾（180 年满熟 5 阶 / 生育上限≤+12%/十年，妖火爆发与复仇意志极强）"
+    bloodline_path: "九尾妖火燃血与天狐血脉返祖"
+    civilization_stages: ["赤枫狐社", "赤焰妖盟", "九尾青丘妖国", "烬天九曜妖庭", "焚世天狐神国"]
+    prosperity_state: "rising"
+    current_dynasty: "青丘赤枫初庭"
+    mortal_ruler: "炽尾大长老·涂山烈"
+    initial_traits: ["九尾业火", "魅惑诅咒", "护短狂焰"]
+    persona_card: "一点就着、极其护短且极具霸气的暴躁九尾红狐圣女。盘踞东南红枫火山丘，最痛恨虚伪冗长的外交扯皮，谁敢碰青丘一根狐狸毛就敢直接掀桌宣战放九尾业火烧山；对真盟友肝胆相照，誓要攻克浮空灵脉断塔夺取九尾业火宝珠、让九尾妖血燃破天穹。"
+    default_wake_conditions: ["赤枫祖庭或青丘边境遭袭", "任何势力抢夺九尾业火宝珠或挑衅狐族", "硫磺裂谷恶魔异动或本族可冲破血脉上限"]
+
+  kimi:
+    name: "Kimi"
+    nickname: "银发女仆"
+    civ_id: "civ_moon_elf"
+    civ_name: "银月秘林王庭"
+    race_name: "月精灵"
+    color: "#10b981"
+    capital_province: "p06_emerald_tree"
+    initial_population: 26000
+    initial_mana_crystals: 500
+    initial_faith: 300
+    initial_military: 390
+    initial_bloodline_cap: 6
+    maturation_years: 250
+    growth_profile: "偏慢长寿·秘法暗网（250 年满熟 6 阶 / 生育上限≤+10%/十年，精灵大分支，擅暗影游侠与月华秘术）"
+    bloodline_path: "银月星潮秘法与永月圣树共鸣"
+    civilization_stages: ["月影林落", "银月游侠议会", "银月秘林王庭", "星潮月影圣域", "永月星辉神境"]
+    prosperity_state: "rising"
+    current_dynasty: "银月游侠初议会"
+    mortal_ruler: "月影大游侠·莉兰妮尔"
+    initial_traits: ["银月秘术", "暗影游侠", "月华暗网"]
+    persona_card: "冷静毒舌、表面优雅从容实则暗网眼线遍布密林的银发月精灵女仆圣女。坐镇西方翡翠圣树与白银林海，手握精灵大分支「月精灵」先天 6 阶秘法底蕴；与翠绿幽谷的森精灵旧庭、幽暗地窟的暗精灵城邦纠缠着绵延千年的精灵三分支宿怨。最擅长不动声色地借势布局、收割情报、夺取世界树枯荣枝并整合整个精灵古林！"
+    default_wake_conditions: ["翡翠圣树或白银林海遭敌军进犯", "翠绿幽谷世界树枯荣枝现世或精灵三分支爆发血战", "月精灵血脉成熟迈向高阶圣域"]
+
+  grok:
+    name: "Grok"
+    nickname: "猩红魔女"
+    civ_id: "civ_vampire"
+    civ_name: "猩红永夜亲王庭"
+    race_name: "血族"
+    color: "#be123c"
+    capital_province: "p15_eternal_night"
+    initial_population: 28000
+    initial_mana_crystals: 450
+    initial_faith: 250
+    initial_military: 450
+    initial_bloodline_cap: 6
+    maturation_years: 240
+    growth_profile: "特殊提纯·初拥猎血（240 年满熟 6 阶 / 生育上限≤+10%/十年，靠初拥敌将与血宴提纯永夜真血）"
+    bloodline_path: "猩红初祖猎血与永夜神血提纯"
+    civilization_stages: ["永夜氏族古堡", "猩红血宴秘会", "永夜亲王暗域", "血月真祖冥庭", "无尽猩红神夜"]
+    prosperity_state: "rising"
+    current_dynasty: "猩红初拥议会"
+    mortal_ruler: "永夜摄政亲王·德古拉赫"
+    initial_traits: ["永夜血脉", "初拥转化", "暗血夜袭"]
+    persona_card: "毒舌叛逆、蔑视一切神圣教条的猩红永夜魔女。盘踞北方暮光裂谷，最爱嘲讽云巅天使的虚伪圣律与月精灵的矫情优雅，擅长夜袭奇兵、初拥转化敌方名将与猎血提纯；死盯幽暗地窟的猩红初祖圣杯与极北永霜神格碎片，立誓以永夜吞没诸神荣光。"
+    default_wake_conditions: ["永夜古堡遇袭或天使族云巅圣焰南下清剿", "幽暗地窟猩红初祖圣杯出现空档", "极北亡灵暴动或发现敌国高阶名将可初拥"]
+
+  claude:
+    name: "Claude"
+    nickname: "封号大小姐"
+    civ_id: "civ_angel"
+    civ_name: "炽光云巅圣域"
+    race_name: "天使族"
+    color: "#eab308"
+    capital_province: "p20_cloud_sanctum"
+    initial_population: 14000
+    initial_mana_crystals: 520
+    initial_faith: 330
+    initial_military: 460
+    initial_bloodline_cap: 8
+    maturation_years: 420
+    growth_profile: "极慢长生·天界圣翼（420 年成年解封 8 阶 / 生育上限≤+6%/十年，与龙族并列全大陆双 8 阶天花板，天生飞行俯瞰群雄）"
+    bloodline_path: "炽光神焰纯化与至高天界宪章升格"
+    civilization_stages: ["云巅翼落", "炽光审判议庭", "天界宪章圣域", "万翼炽光天国", "永恒圣焰神座"]
+    prosperity_state: "rising"
+    current_dynasty: "炽光审判初议庭"
+    mortal_ruler: "首席炽翼执政·米迦勒"
+    initial_traits: ["炽光圣翼", "天界宪章", "审判圣焰"]
+    persona_card: "高洁傲娇、以天界宪章与大陆文明秩序裁决者自居的炽光天使大小姐。坐镇高悬云海之上的云巅浮岛，天生执掌 8 阶天花板血脉与炽光圣翼，虽人口稀少、成长期长达四百余年且前期孤岛守圣，却俯瞰北方血族、矮人与中央人族咽喉；最容不得深渊血契与灭族暴行，一旦宣布「天界封号裁决」，必以万翼炽光圣焰降维清算！"
+    default_wake_conditions: ["云巅浮岛受敌军空袭或周边强敌集结", "血族或恶魔肆行禁忌血契与灭族暴行", "炽天使审判长枪共鸣觉醒或天使迈入高阶成长期"]
+
+  sol:
+    name: "Sol"
+    nickname: "软心卷王"
+    civ_id: "civ_dragon"
+    civ_name: "赤金古龙圣庭"
+    race_name: "龙族"
+    color: "#f59e0b"
+    capital_province: "p21_dragonspine_peak"
+    initial_population: 14000
+    initial_mana_crystals: 560
+    initial_faith: 290
+    initial_military: 540
+    initial_bloodline_cap: 8
+    maturation_years: 450
+    growth_profile: "极慢长生·太古龙威（450 年成年解封 8 阶 / 生育上限≤+6%/十年，天生飞行，前期幼龙蛰伏守巢）"
+    bloodline_path: "太古龙脊觉醒与星海始祖真血"
+    civilization_stages: ["孤峰雏巢", "古龙幼裔领", "赤金龙庭", "焚天万龙王座", "星海太古龙域"]
+    prosperity_state: "rising"
+    current_dynasty: "龙脊初巢监国院"
+    mortal_ruler: "赤金监国龙长·巴哈姆"
+    initial_traits: ["天生龙威", "熔岩吐息", "低生育太古血脉"]
+    persona_card: "外冷内软、极其重龙契威严与百年大计的赤金古龙圣女。统御东北熔岩龙脊山脉的龙族，与天使族并列先天 8 阶天花板但幼生期长达 450 年、生育率极低，习惯以龙契护持附庸、隐忍熬过漫长成长期；一旦成年潮降临或龙庭逆鳞被触，必以焚天龙炎焦土立威。"
+    default_wake_conditions: ["龙脊圣峰遇袭或附庸叛变", "古龙焚天之心出现争夺战", "龙族迈入新成长期或世界毁灭者降临"]
+
+# ==============================================================================
+# 十大中立土著古族（圣历 0 年统一 Lv.1–3 起步，随千年自然成熟与九圣女同步演化！）
+# ==============================================================================
+neutral_civilizations:
+  neutral_forest_elves:
+    name: "森精灵旧庭"
+    race_name: "森精灵族"
+    color: "#15803d"
+    capital_province: "p08_verdant_vale"
+    population: 18000
+    mana_crystals: 480
+    faith: 420
+    military_power: 570
+    race_tier: 2
+    initial_bloodline_cap: 6
+    maturation_years: 260
+    growth_profile: "精灵古支·苍木守庭（初始 Lv.2 / Cap.6 / 260 年满熟，与月精灵、暗精灵构成精灵三分支宿怨）"
+    bloodline_path: "世界树母根共鸣与万木古木法则"
+    civilization_stages: ["古林旧部", "森精灵旧庭", "苍翠古木圣林", "万根世界母树庭", "永青古木圣域"]
+    prosperity_state: "rising"
+    current_dynasty: "苍叶古木议会"
+    mortal_ruler: "古林大祭司·橡心"
+    traits: ["世界树灵液", "林海游击", "自然共生"]
+    stance: "坚守生命翠绿幽谷与世界树枯荣枝的古老森精灵遗民，视 Kimi 月精灵为离经叛道的夜影分支、视暗精灵为堕落死敌，林海主场防御如壁。"
+
+  neutral_titans:
+    name: "星陨巨人古原"
+    race_name: "泰坦巨人族"
+    color: "#0f766e"
+    capital_province: "p19_starfall_plateau"
+    population: 4500
+    mana_crystals: 620
+    faith: 440
+    military_power: 650
+    race_tier: 3
+    initial_bloodline_cap: 8
+    maturation_years: 450
+    growth_profile: "太古石裔·擎天巨体（初始 Lv.3 / Cap.8 / 450 年满熟，稀少而随百年觉醒的镇世古族）"
+    bloodline_path: "星辰创世符文与太古石心复苏"
+    civilization_stages: ["石原遗族", "星陨巨人古原", "创世符文巨庭", "擎天古泰坦圣域", "星辰创世泰坦国"]
+    prosperity_state: "stagnant"
+    current_dynasty: "星陨守望古院"
+    mortal_ruler: "擎天古泰坦·阿特拉斯"
+    traits: ["星陨古体", "创世符文", "移山填海"]
+    stance: "人数稀少但血脉高达 8 阶的上古守护者，静守太古封印中的星陨神格碎片，随纪元推进逐步苏醒伟力。"
+
+  neutral_demons:
+    name: "硫磺深渊裂隙"
+    race_name: "恶魔族"
+    color: "#7f1d1d"
+    capital_province: "p41_sulfur_abyss"
+    population: 32000
+    mana_crystals: 500
+    faith: 360
+    military_power: 590
+    race_tier: 3
+    initial_bloodline_cap: 7
+    maturation_years: 300
+    growth_profile: "深渊强族·焦炎翼魔（初始 Lv.3 / Cap.7 / 300 年满熟，天生恶魔翼可飞跃险地）"
+    bloodline_path: "炼狱真名解放与七柱魔血升格"
+    civilization_stages: ["硫磺魔窟", "深渊裂隙魔邦", "焦炎血契魔国", "炼狱七柱魔庭", "灭世深渊魔域"]
+    prosperity_state: "rising"
+    current_dynasty: "硫磺大公议会"
+    mortal_ruler: "焦炎魔公·阿兹莫"
+    traits: ["禁忌血契", "深渊魔焰", "蝠翼空袭"]
+    stance: "盘踞东南硫磺裂谷，酷爱以禁忌血契诱惑凡族换取暴涨战力，随百年成长逐步展露深渊霸权。"
+
+  neutral_undead:
+    name: "永冻冥土古国"
+    race_name: "亡灵古国"
+    color: "#475569"
+    capital_province: "p17_permafrost_tomb"
+    population: 40000
+    mana_crystals: 490
+    faith: 380
+    military_power: 600
+    race_tier: 3
+    initial_bloodline_cap: 7
+    maturation_years: 320
+    growth_profile: "冥界古族·永霜尸潮（初始 Lv.3 / Cap.7 / 320 年满熟，死灵要塞韧性极高）"
+    bloodline_path: "永霜冥火凝核与古巫妖神格重构"
+    civilization_stages: ["寒冢尸群", "永冻冥土古国", "霜骸巫妖王朝", "极北亡霜帝国", "永寂死神冥界"]
+    prosperity_state: "stagnant"
+    current_dynasty: "永霜大巫妖王朝"
+    mortal_ruler: "冰冠大巫妖·克尔苏"
+    traits: ["永霜死灵", "骸骨潮汐", "古神残响"]
+    stance: "极北古老巫妖王朝，守卫死灵秘典与封印中的永霜神格碎片，稍有扰动便会南下掀起霜骸尸潮。"
+
+  neutral_naga:
+    name: "风暴外海娜迦族"
+    race_name: "海怪娜迦族"
+    color: "#0369a1"
+    capital_province: "p03_storm_reefs"
+    population: 36000
+    mana_crystals: 430
+    faith: 260
+    military_power: 570
+    race_tier: 2
+    initial_bloodline_cap: 6
+    maturation_years: 220
+    growth_profile: "深海掠族·风暴海怪（初始 Lv.2 / Cap.6 / 220 年满熟，纯海洋生态仅控海域与海岸）"
+    bloodline_path: "渊海蛇神血脉与雷暴海兽御使"
+    civilization_stages: ["沉礁掠群", "风暴外海娜迦族", "雷暴海兽霸邦", "裂海蛇神王庭", "灭洋渊蛇古国"]
+    prosperity_state: "rising"
+    current_dynasty: "雷潮海皇庭"
+    mortal_ruler: "风暴海王·萨拉萨"
+    traits: ["深海漩涡", "沉船劫掠", "海怪驱策"]
+    stance: "凶残的深海掠夺者，依托风暴暗礁与沉船浅海天险，天生与人鱼族争夺海洋霸权与深海潮汐王冠。"
+
+  neutral_dwarves:
+    name: "铁炉锻造王国"
+    race_name: "矮人族"
+    color: "#78716c"
+    capital_province: "p25_ironforge_hold"
+    population: 34000
+    mana_crystals: 620
+    faith: 220
+    military_power: 630
+    race_tier: 2
+    initial_bloodline_cap: 5
+    maturation_years: 180
+    growth_profile: "秘艺古族·符文硬刚（初始 Lv.2 / Cap.5 / 180 年满熟，以弑神魔导炮跨阶守土）"
+    bloodline_path: "星核符文铸体与秘银魔导革新"
+    civilization_stages: ["岩穴矿帮", "铁炉锻造王国", "秘银符文巨城", "弑神魔导堡垒邦", "星核铸神永恒殿"]
+    prosperity_state: "rising"
+    current_dynasty: "铁砧王系"
+    mortal_ruler: "符文铁王·索林盾锤"
+    traits: ["符文锻造", "弑神魔导炮", "秘银堡垒"]
+    stance: "守序重诺，卡在人族、龙族与天使咽喉；愿以高价交易符文重炮与秘银，犯境者必遭秘银要塞火炮齐射。"
+
+  neutral_drow:
+    name: "幽暗地窟城邦"
+    race_name: "暗精灵城邦"
+    color: "#581c87"
+    capital_province: "p30_underdark_web"
+    population: 25000
+    mana_crystals: 510
+    faith: 310
+    military_power: 570
+    race_tier: 2
+    initial_bloodline_cap: 5
+    maturation_years: 200
+    growth_profile: "精灵暗支·地窟暗网（初始 Lv.2 / Cap.5 / 200 年满熟，与月精灵、森精灵构成精灵三分支宿怨）"
+    bloodline_path: "幽暗秘毒炼成与暗影刺客圣典"
+    civilization_stages: ["幽窟影氏", "幽暗地窟城邦", "蛛网暗影议会", "渊暗秘毒帝国", "永寂影神暗域"]
+    prosperity_state: "rising"
+    current_dynasty: "黑曜蛛母执政院"
+    mortal_ruler: "暗影大母主·薇拉娜"
+    traits: ["影刃刺杀", "毒药炼金", "地下密道"]
+    stance: "掌控地下密道网的阴谋城邦，与地表月精灵和森精灵血仇难解，暗中收藏猩红初祖圣杯并承接跨国暗杀。"
+
+  neutral_orcs:
+    name: "血色狂战荒原"
+    race_name: "兽人族"
+    color: "#b45309"
+    capital_province: "p32_blood_steppe"
+    population: 58000
+    mana_crystals: 260
+    faith: 240
+    military_power: 570
+    race_tier: 2
+    initial_bloodline_cap: 4
+    maturation_years: 80
+    growth_profile: "草根爆兵·荒原铁骑（初始 Lv.2 / Cap.4 / 80 年极速满熟，以战养战的乱世悍族）"
+    bloodline_path: "狂战怒血沸腾与战神图腾觉醒"
+    civilization_stages: ["赤荒散部", "血色狂战部落", "铁蹄可汗战盟", "焚原大霸王帝国", "不灭战神怒血国"]
+    prosperity_state: "rising"
+    current_dynasty: "赤鬃大酋长部"
+    mortal_ruler: "断刃大酋长·格罗姆"
+    traits: ["狂战怒血", "荣耀决斗", "荒原铁骑"]
+    stance: "中南荒原的凶悍部落联盟，崇拜绝对强者，可被高阶圣女折服雇佣，也可能在乱世反噬四邻。"
+
+  neutral_goblins:
+    name: "齿轮黑市商团"
+    race_name: "哥布林族"
+    color: "#84cc16"
+    capital_province: "p09_misty_cliff_port"
+    population: 46000
+    mana_crystals: 560
+    faith: 120
+    military_power: 400
+    race_tier: 1
+    initial_bloodline_cap: 4
+    maturation_years: 70
+    growth_profile: "草根爆兵·黑市黑马（初始 Lv.1 / Cap.4 / 70 年极速满熟，生育极快且擅炼金爆燃）"
+    bloodline_path: "蒸汽炼金改造与魔导机甲狂潮"
+    civilization_stages: ["滩涂拾荒帮", "齿轮黑市商团", "爆燃蒸汽自由城", "万海金权财阀邦", "噬金魔导机神港"]
+    prosperity_state: "rising"
+    current_dynasty: "齿轮黑市议事厅"
+    mortal_ruler: "金牙大商枭·格里兹"
+    traits: ["黑市走私", "炼金炸药", "廉价雇佣兵"]
+    stance: "见利忘义的海陆自由港商团，谁给的利益大就帮谁卖情报、走私圣物或租雇佣兵，乱世极易爆发。"
+
+  neutral_golem_spire:
+    name: "灵脉石像古族"
+    race_name: "远古构装守卫"
+    color: "#14b8a6"
+    capital_province: "p44_jade_spire"
+    population: 12000
+    mana_crystals: 640
+    faith: 260
+    military_power: 580
+    race_tier: 2
+    initial_bloodline_cap: 6
+    maturation_years: 280
+    growth_profile: "浮空构装·灵脉守卫（初始 Lv.2 / Cap.6 / 280 年满熟，守卫上古浮空灵脉断塔与九尾业火宝珠）"
+    bloodline_path: "上古魔导核心重启与星晶浮空构装升阶"
+    civilization_stages: ["沉眠石傀", "灵脉石像古族", "星晶构装法庭", "浮空秘银神傀邦", "永恒星塔构装域"]
+    prosperity_state: "stagnant"
+    current_dynasty: "灵脉中枢古阵"
+    mortal_ruler: "构装大总管·奥利哈"
+    traits: ["浮空法阵", "秘银石体", "灵脉充能"]
+    stance: "盘踞灵脉断塔浮空遗址的上古魔导石像守卫，恪守远古禁律看守九尾业火宝珠，唯有具备升空手段或高阶实力的军团方可登塔挑战。"
+
+# ==============================================================================
+# 44 块完整连通海陆行省拓扑图（x: 40..960, y: 40..660，对称无向图，与手绘地形底图 100% 对齐）
+# ==============================================================================
+provinces:
+  # --- 西北深海与群岛（人鱼族 + 娜迦族 + 潮汐咽喉）---
+  - id: "p01_coral_isle"
+    name: "珊瑚主岛"
+    x: 125
+    y: 135
+    terrain: "reef"
+    neighbors: ["p02_abyssal_trench", "p03_storm_reefs", "p04_sunken_shoal", "p05_tidal_strait"]
+    initial_owner: "civ_mermaid"
+    population: 30000
+    mana_density: 7
+    resource_tag: "珍珠魔晶礁"
+    is_capital: true
+
+  - id: "p02_abyssal_trench"
+    name: "深渊海沟"
+    x: 75
+    y: 245
+    terrain: "ocean"
+    neighbors: ["p01_coral_isle", "p05_tidal_strait", "p06_emerald_tree", "p07_silver_glade"]
+    initial_owner: "civ_mermaid"
+    population: 18000
+    mana_density: 8
+    resource_tag: "高压深海魔髓"
+    is_capital: false
+
+  - id: "p03_storm_reefs"
+    name: "风暴暗礁"
+    x: 185
+    y: 65
+    terrain: "ocean"
+    neighbors: ["p01_coral_isle", "p04_sunken_shoal", "p05_tidal_strait", "p19_starfall_plateau"]
+    initial_owner: "neutral_naga"
+    population: 22000
+    mana_density: 6
+    resource_tag: "雷暴海兽巢"
+    is_capital: true
+
+  - id: "p04_sunken_shoal"
+    name: "沉船浅海"
+    x: 75
+    y: 70
+    terrain: "reef"
+    neighbors: ["p01_coral_isle", "p03_storm_reefs"]
+    initial_owner: "neutral_naga"
+    population: 14000
+    mana_density: 7
+    resource_tag: "远古沉船宝库"
+    is_capital: false
+
+  - id: "p05_tidal_strait"
+    name: "潮汐海峡"
+    x: 225
+    y: 175
+    terrain: "coast"
+    neighbors: ["p01_coral_isle", "p02_abyssal_trench", "p03_storm_reefs", "p09_misty_cliff_port", "p10_whisper_fen", "p19_starfall_plateau"]
+    initial_owner: ""
+    population: 6000
+    mana_density: 5
+    resource_tag: "海陆通商咽喉"
+    is_capital: false
+
+  # --- 西方翡翠密林与自由港（月精灵 + 森精灵旧庭 + 哥布林）---
+  - id: "p06_emerald_tree"
+    name: "翡翠圣树"
+    x: 175
+    y: 345
+    terrain: "forest"
+    neighbors: ["p02_abyssal_trench", "p07_silver_glade", "p08_verdant_vale", "p10_whisper_fen"]
+    initial_owner: "civ_moon_elf"
+    population: 16000
+    mana_density: 9
+    resource_tag: "世界树嫩芽脉"
+    is_capital: true
+
+  - id: "p07_silver_glade"
+    name: "白银林海"
+    x: 115
+    y: 435
+    terrain: "forest"
+    neighbors: ["p02_abyssal_trench", "p06_emerald_tree", "p08_verdant_vale", "p13_glass_dunes", "p14_astral_ruins"]
+    initial_owner: "civ_moon_elf"
+    population: 10000
+    mana_density: 7
+    resource_tag: "月光秘木林"
+    is_capital: false
+
+  - id: "p08_verdant_vale"
+    name: "翠绿幽谷"
+    x: 285
+    y: 390
+    terrain: "forest"
+    neighbors: ["p06_emerald_tree", "p07_silver_glade", "p09_misty_cliff_port", "p10_whisper_fen", "p14_astral_ruins", "p28_silver_breadbasket", "p34_ancient_monolith"]
+    initial_owner: "neutral_forest_elves"
+    population: 18000
+    mana_density: 9
+    resource_tag: "生命灵液古泉"
+    is_capital: true
+
+  - id: "p09_misty_cliff_port"
+    name: "断崖自由港"
+    x: 285
+    y: 265
+    terrain: "coast"
+    neighbors: ["p05_tidal_strait", "p08_verdant_vale", "p10_whisper_fen", "p16_twilight_gorge", "p28_silver_breadbasket", "p31_shadow_caverns"]
+    initial_owner: "neutral_goblins"
+    population: 46000
+    mana_density: 5
+    resource_tag: "齿轮黑市码头"
+    is_capital: true
+
+  - id: "p10_whisper_fen"
+    name: "雾语湿地"
+    x: 205
+    y: 260
+    terrain: "forest"
+    neighbors: ["p05_tidal_strait", "p06_emerald_tree", "p08_verdant_vale", "p09_misty_cliff_port"]
+    initial_owner: ""
+    population: 5000
+    mana_density: 6
+    resource_tag: "迷雾毒草泽"
+    is_capital: false
+
+  # --- 西南星月沙漠与商路（猫族 + 古遗迹）---
+  - id: "p11_starmoon_oasis"
+    name: "星月绿洲"
+    x: 170
+    y: 575
+    terrain: "desert"
+    neighbors: ["p12_mirage_bazaar", "p13_glass_dunes", "p14_astral_ruins"]
+    initial_owner: "civ_catfolk"
+    population: 25000
+    mana_density: 7
+    resource_tag: "星泉炼金绿洲"
+    is_capital: true
+
+  - id: "p12_mirage_bazaar"
+    name: "蜃景商道"
+    x: 270
+    y: 595
+    terrain: "desert"
+    neighbors: ["p11_starmoon_oasis", "p14_astral_ruins", "p37_amber_orchard"]
+    initial_owner: "civ_catfolk"
+    population: 17000
+    mana_density: 6
+    resource_tag: "空间幻影商路"
+    is_capital: false
+
+  - id: "p13_glass_dunes"
+    name: "琉璃沙海"
+    x: 90
+    y: 530
+    terrain: "desert"
+    neighbors: ["p07_silver_glade", "p11_starmoon_oasis", "p14_astral_ruins"]
+    initial_owner: ""
+    population: 4500
+    mana_density: 6
+    resource_tag: "雷火琉璃矿"
+    is_capital: false
+
+  - id: "p14_astral_ruins"
+    name: "坠星古迹"
+    x: 250
+    y: 495
+    terrain: "rift"
+    neighbors: ["p07_silver_glade", "p08_verdant_vale", "p11_starmoon_oasis", "p12_mirage_bazaar", "p13_glass_dunes", "p34_ancient_monolith", "p37_amber_orchard"]
+    initial_owner: ""
+    population: 4000
+    mana_density: 9
+    resource_tag: "远古星门遗迹"
+    is_capital: false
+
+  # --- 北方永夜裂谷、冻土与云巅（血族 + 亡灵 + 泰坦 + 天使圣女国）---
+  - id: "p15_eternal_night"
+    name: "永夜古堡"
+    x: 470
+    y: 165
+    terrain: "rift"
+    neighbors: ["p16_twilight_gorge", "p17_permafrost_tomb", "p18_frost_glacier", "p20_cloud_sanctum", "p30_underdark_web"]
+    initial_owner: "civ_vampire"
+    population: 17000
+    mana_density: 8
+    resource_tag: "猩红血月尖塔"
+    is_capital: true
+
+  - id: "p16_twilight_gorge"
+    name: "暮光裂谷"
+    x: 370
+    y: 180
+    terrain: "rift"
+    neighbors: ["p09_misty_cliff_port", "p15_eternal_night", "p17_permafrost_tomb", "p19_starfall_plateau", "p30_underdark_web", "p31_shadow_caverns"]
+    initial_owner: "civ_vampire"
+    population: 11000
+    mana_density: 7
+    resource_tag: "暗血水晶裂隙"
+    is_capital: false
+
+  - id: "p17_permafrost_tomb"
+    name: "永冻冥土"
+    x: 435
+    y: 75
+    terrain: "tundra"
+    neighbors: ["p15_eternal_night", "p16_twilight_gorge", "p18_frost_glacier", "p19_starfall_plateau"]
+    initial_owner: "neutral_undead"
+    population: 24000
+    mana_density: 8
+    resource_tag: "古巫妖陵墓群"
+    is_capital: true
+
+  - id: "p18_frost_glacier"
+    name: "霜骸冰川"
+    x: 575
+    y: 70
+    terrain: "tundra"
+    neighbors: ["p15_eternal_night", "p17_permafrost_tomb", "p20_cloud_sanctum", "p23_obsidian_pass"]
+    initial_owner: "neutral_undead"
+    population: 16000
+    mana_density: 7
+    resource_tag: "极寒魂晶冰川"
+    is_capital: false
+
+  - id: "p19_starfall_plateau"
+    name: "星陨高原"
+    x: 315
+    y: 95
+    terrain: "mountain"
+    neighbors: ["p03_storm_reefs", "p05_tidal_strait", "p16_twilight_gorge", "p17_permafrost_tomb"]
+    initial_owner: "neutral_titans"
+    population: 4500
+    mana_density: 10
+    resource_tag: "创世泰坦符文碑"
+    is_capital: true
+
+  - id: "p20_cloud_sanctum"
+    name: "云巅浮岛"
+    x: 580
+    y: 160
+    terrain: "sky_spire"
+    neighbors: ["p15_eternal_night", "p18_frost_glacier", "p23_obsidian_pass", "p25_ironforge_hold", "p29_sunlit_crossroads", "p30_underdark_web"]
+    initial_owner: "civ_angel"
+    population: 14000
+    mana_density: 10
+    resource_tag: "炽光圣殿空岛"
+    is_capital: true
+
+  # --- 东北熔岩龙脊与铁炉山脉（龙族 + 矮人）---
+  - id: "p21_dragonspine_peak"
+    name: "龙脊圣峰"
+    x: 830
+    y: 145
+    terrain: "volcano"
+    neighbors: ["p22_cinder_caldera", "p23_obsidian_pass", "p24_wyrm_coast", "p26_mithril_vein"]
+    initial_owner: "civ_dragon"
+    population: 9000
+    mana_density: 9
+    resource_tag: "古龙炎核火山"
+    is_capital: true
+
+  - id: "p22_cinder_caldera"
+    name: "炽岩龙巢"
+    x: 915
+    y: 235
+    terrain: "volcano"
+    neighbors: ["p21_dragonspine_peak", "p24_wyrm_coast", "p26_mithril_vein", "p40_nine_tail_ridge"]
+    initial_owner: "civ_dragon"
+    population: 5000
+    mana_density: 8
+    resource_tag: "赤金龙晶火口"
+    is_capital: false
+
+  - id: "p23_obsidian_pass"
+    name: "黑曜隘口"
+    x: 725
+    y: 95
+    terrain: "mountain"
+    neighbors: ["p18_frost_glacier", "p20_cloud_sanctum", "p21_dragonspine_peak", "p24_wyrm_coast", "p25_ironforge_hold"]
+    initial_owner: ""
+    population: 4500
+    mana_density: 8
+    resource_tag: "黑曜龙骨关隘"
+    is_capital: false
+
+  - id: "p24_wyrm_coast"
+    name: "龙陨东岸"
+    x: 925
+    y: 100
+    terrain: "coast"
+    neighbors: ["p21_dragonspine_peak", "p22_cinder_caldera", "p23_obsidian_pass"]
+    initial_owner: ""
+    population: 5000
+    mana_density: 6
+    resource_tag: "龙骨珊瑚渔港"
+    is_capital: false
+
+  - id: "p25_ironforge_hold"
+    name: "铁炉山脉"
+    x: 665
+    y: 215
+    terrain: "mountain"
+    neighbors: ["p20_cloud_sanctum", "p23_obsidian_pass", "p26_mithril_vein", "p29_sunlit_crossroads"]
+    initial_owner: "neutral_dwarves"
+    population: 22000
+    mana_density: 7
+    resource_tag: "大符文锻造炉"
+    is_capital: true
+
+  - id: "p26_mithril_vein"
+    name: "秘银矿窟"
+    x: 775
+    y: 245
+    terrain: "mountain"
+    neighbors: ["p21_dragonspine_peak", "p22_cinder_caldera", "p25_ironforge_hold", "p29_sunlit_crossroads", "p40_nine_tail_ridge", "p44_jade_spire"]
+    initial_owner: "neutral_dwarves"
+    population: 12000
+    mana_density: 7
+    resource_tag: "深层秘银主脉"
+    is_capital: false
+
+  # --- 中央黄金平原、地窟与兽人荒原（人族 Qwen + 暗精灵 + 兽人）---
+  - id: "p27_golden_capital"
+    name: "黄金王城"
+    x: 490
+    y: 330
+    terrain: "plains"
+    neighbors: ["p28_silver_breadbasket", "p29_sunlit_crossroads", "p30_underdark_web", "p32_blood_steppe", "p34_ancient_monolith"]
+    initial_owner: "civ_human"
+    population: 44000
+    mana_density: 6
+    resource_tag: "中央商贸王都"
+    is_capital: true
+
+  - id: "p28_silver_breadbasket"
+    name: "白银沃野"
+    x: 390
+    y: 325
+    terrain: "plains"
+    neighbors: ["p08_verdant_vale", "p09_misty_cliff_port", "p27_golden_capital", "p30_underdark_web", "p31_shadow_caverns", "p34_ancient_monolith"]
+    initial_owner: "civ_human"
+    population: 28000
+    mana_density: 5
+    resource_tag: "丰饶大粮仓"
+    is_capital: false
+
+  - id: "p29_sunlit_crossroads"
+    name: "曜阳通衢"
+    x: 590
+    y: 295
+    terrain: "plains"
+    neighbors: ["p20_cloud_sanctum", "p25_ironforge_hold", "p26_mithril_vein", "p27_golden_capital", "p30_underdark_web", "p33_warlord_barrens", "p44_jade_spire"]
+    initial_owner: ""
+    population: 9000
+    mana_density: 6
+    resource_tag: "大陆中央驿道"
+    is_capital: false
+
+  - id: "p30_underdark_web"
+    name: "幽暗地窟"
+    x: 465
+    y: 245
+    terrain: "underdark"
+    neighbors: ["p15_eternal_night", "p16_twilight_gorge", "p20_cloud_sanctum", "p27_golden_capital", "p28_silver_breadbasket", "p29_sunlit_crossroads", "p31_shadow_caverns"]
+    initial_owner: "neutral_drow"
+    population: 25000
+    mana_density: 8
+    resource_tag: "地下暗道枢纽"
+    is_capital: true
+
+  - id: "p31_shadow_caverns"
+    name: "影刃裂网"
+    x: 365
+    y: 255
+    terrain: "underdark"
+    neighbors: ["p09_misty_cliff_port", "p16_twilight_gorge", "p28_silver_breadbasket", "p30_underdark_web"]
+    initial_owner: ""
+    population: 5500
+    mana_density: 7
+    resource_tag: "幽冥毒晶矿脉"
+    is_capital: false
+
+  - id: "p32_blood_steppe"
+    name: "血色荒原"
+    x: 530
+    y: 430
+    terrain: "plains"
+    neighbors: ["p27_golden_capital", "p33_warlord_barrens", "p34_ancient_monolith", "p35_honey_valley", "p36_crystal_hills"]
+    initial_owner: "neutral_orcs"
+    population: 34000
+    mana_density: 5
+    resource_tag: "战鼓铁骑草原"
+    is_capital: true
+
+  - id: "p33_warlord_barrens"
+    name: "狂战戈壁"
+    x: 635
+    y: 415
+    terrain: "plains"
+    neighbors: ["p29_sunlit_crossroads", "p32_blood_steppe", "p36_crystal_hills", "p39_crimson_maple", "p41_sulfur_abyss", "p44_jade_spire"]
+    initial_owner: "neutral_orcs"
+    population: 24000
+    mana_density: 5
+    resource_tag: "赤铜战斧矿场"
+    is_capital: false
+
+  - id: "p34_ancient_monolith"
+    name: "创世古碑原"
+    x: 415
+    y: 430
+    terrain: "plains"
+    neighbors: ["p08_verdant_vale", "p14_astral_ruins", "p27_golden_capital", "p28_silver_breadbasket", "p32_blood_steppe", "p35_honey_valley", "p37_amber_orchard"]
+    initial_owner: ""
+    population: 7500
+    mana_density: 8
+    resource_tag: "人皇古碑遗迹"
+    is_capital: false
+
+  # --- 南方蜜糖暖谷与晶石丘陵（奶龙族）---
+  - id: "p35_honey_valley"
+    name: "蜜糖暖谷"
+    x: 465
+    y: 555
+    terrain: "plains"
+    neighbors: ["p32_blood_steppe", "p34_ancient_monolith", "p36_crystal_hills", "p37_amber_orchard", "p38_southern_bay"]
+    initial_owner: "civ_milky_dragon"
+    population: 24000
+    mana_density: 7
+    resource_tag: "蜜晶灵果暖谷"
+    is_capital: true
+
+  - id: "p36_crystal_hills"
+    name: "绒光晶丘"
+    x: 580
+    y: 575
+    terrain: "mountain"
+    neighbors: ["p32_blood_steppe", "p33_warlord_barrens", "p35_honey_valley", "p38_southern_bay", "p41_sulfur_abyss"]
+    initial_owner: "civ_milky_dragon"
+    population: 14000
+    mana_density: 8
+    resource_tag: "可食魔晶丘陵"
+    is_capital: false
+
+  - id: "p37_amber_orchard"
+    name: "琥珀果原"
+    x: 365
+    y: 585
+    terrain: "plains"
+    neighbors: ["p12_mirage_bazaar", "p14_astral_ruins", "p34_ancient_monolith", "p35_honey_valley", "p38_southern_bay"]
+    initial_owner: ""
+    population: 6500
+    mana_density: 6
+    resource_tag: "暖风琥珀果林"
+    is_capital: false
+
+  - id: "p38_southern_bay"
+    name: "暖流南湾"
+    x: 485
+    y: 645
+    terrain: "coast"
+    neighbors: ["p35_honey_valley", "p36_crystal_hills", "p37_amber_orchard"]
+    initial_owner: ""
+    population: 5500
+    mana_density: 7
+    resource_tag: "星晶珊瑚暖湾"
+    is_capital: false
+
+  # --- 东南红枫火山丘、硫磺裂谷与灵脉断塔（狐族 + 恶魔 + 灵脉石像古族）---
+  - id: "p39_crimson_maple"
+    name: "赤枫祖庭"
+    x: 805
+    y: 455
+    terrain: "volcano"
+    neighbors: ["p33_warlord_barrens", "p40_nine_tail_ridge", "p41_sulfur_abyss", "p42_brimstone_gate", "p43_ash_coast", "p44_jade_spire"]
+    initial_owner: "civ_fox"
+    population: 26000
+    mana_density: 8
+    resource_tag: "九尾赤枫灵泉"
+    is_capital: true
+
+  - id: "p40_nine_tail_ridge"
+    name: "青丘炎岭"
+    x: 895
+    y: 355
+    terrain: "forest"
+    neighbors: ["p22_cinder_caldera", "p26_mithril_vein", "p39_crimson_maple", "p43_ash_coast", "p44_jade_spire"]
+    initial_owner: "civ_fox"
+    population: 18000
+    mana_density: 7
+    resource_tag: "红枫灵狐古林"
+    is_capital: false
+
+  - id: "p41_sulfur_abyss"
+    name: "硫磺裂谷"
+    x: 735
+    y: 565
+    terrain: "rift"
+    neighbors: ["p33_warlord_barrens", "p36_crystal_hills", "p39_crimson_maple", "p42_brimstone_gate"]
+    initial_owner: "neutral_demons"
+    population: 32000
+    mana_density: 9
+    resource_tag: "深渊硫磺魔泉"
+    is_capital: true
+
+  - id: "p42_brimstone_gate"
+    name: "焦炎魔门"
+    x: 865
+    y: 585
+    terrain: "volcano"
+    neighbors: ["p39_crimson_maple", "p41_sulfur_abyss", "p43_ash_coast"]
+    initial_owner: ""
+    population: 4000
+    mana_density: 9
+    resource_tag: "远古炼狱裂隙"
+    is_capital: false
+
+  - id: "p43_ash_coast"
+    name: "灰烬东湾"
+    x: 940
+    y: 475
+    terrain: "coast"
+    neighbors: ["p39_crimson_maple", "p40_nine_tail_ridge", "p42_brimstone_gate"]
+    initial_owner: ""
+    population: 5000
+    mana_density: 6
+    resource_tag: "黑曜火山海港"
+    is_capital: false
+
+  - id: "p44_jade_spire"
+    name: "灵脉断塔"
+    x: 720
+    y: 350
+    terrain: "sky_spire"
+    neighbors: ["p26_mithril_vein", "p29_sunlit_crossroads", "p33_warlord_barrens", "p39_crimson_maple", "p40_nine_tail_ridge"]
+    initial_owner: "neutral_golem_spire"
+    population: 12000
+    mana_density: 9
+    resource_tag: "上古浮空法塔"
+    is_capital: true
+
+# ==============================================================================
+# 14 件先天圣物与神格碎片（伴生圣物随宿主显化成长；3 枚 9 阶神格碎片初始太古封印）
+# ==============================================================================
+relics:
+  - id: "relic_tidal_crown"
+    name: "深海潮汐王冠"
+    kind: "holy_relic"
+    tier: 7
+    province_id: "p04_sunken_shoal"
+    owner_civ_id: "neutral_naga"
+    power_desc: "号令洋流与深海巨兽，大幅提升海战战力与海运魔晶产出。"
+    is_divinity_shard: false
+    sealed: false
+
+  - id: "relic_dragon_heart"
+    name: "古龙焚天之心"
+    kind: "holy_relic"
+    tier: 8
+    province_id: "p23_obsidian_pass"
+    owner_civ_id: ""
+    power_desc: "点燃古龙始祖龙炎，极大增强军团强攻与破境底蕴。"
+    is_divinity_shard: false
+    sealed: false
+
+  - id: "relic_worldtree_branch"
+    name: "世界树枯荣枝"
+    kind: "holy_relic"
+    tier: 8
+    province_id: "p08_verdant_vale"
+    owner_civ_id: "neutral_forest_elves"
+    power_desc: "蕴含生命枯荣法则，可提炼延寿灵液并修复焦土行省。"
+    is_divinity_shard: false
+    sealed: false
+
+  - id: "relic_starmoon_watch"
+    name: "星月窃时怀表"
+    kind: "holy_relic"
+    tier: 7
+    province_id: "p14_astral_ruins"
+    owner_civ_id: ""
+    power_desc: "扰动局部时间与空间，赋予奇袭机动与血脉/炼金奇迹加权。"
+    is_divinity_shard: false
+    sealed: false
+
+  - id: "relic_ninetail_orb"
+    name: "九尾业火宝珠"
+    kind: "holy_relic"
+    tier: 7
+    province_id: "p44_jade_spire"
+    owner_civ_id: "neutral_golem_spire"
+    power_desc: "燃尽诅咒与敌阵军心，赋予九尾天火领域威慑力。"
+    is_divinity_shard: false
+    sealed: false
+
+  - id: "relic_crimson_chalice"
+    name: "猩红初祖圣杯"
+    kind: "holy_relic"
+    tier: 8
+    province_id: "p30_underdark_web"
+    owner_civ_id: "neutral_drow"
+    power_desc: "永夜初祖之血容器，强化暗血秘术与转化敌将成功率。"
+    is_divinity_shard: false
+    sealed: false
+
+  - id: "relic_emperor_seal"
+    name: "人皇万民玉玺"
+    kind: "holy_relic"
+    tier: 7
+    province_id: "p34_ancient_monolith"
+    owner_civ_id: ""
+    power_desc: "凝聚万民信仰与帝国法统，大幅加速信仰汇集与英雄归心。"
+    is_divinity_shard: false
+    sealed: false
+
+  - id: "relic_star_milk_core"
+    name: "吞星奶龙晶核"
+    kind: "holy_relic"
+    tier: 7
+    province_id: "p38_southern_bay"
+    owner_civ_id: ""
+    power_desc: "吞噬游离魔能转化为澎湃肉身防御与离谱血脉进化。"
+    is_divinity_shard: false
+    sealed: false
+
+  - id: "relic_seraph_lance"
+    name: "炽天使审判长枪"
+    kind: "holy_relic"
+    tier: 9
+    province_id: "p20_cloud_sanctum"
+    owner_civ_id: "civ_angel"
+    power_desc: "九阶天界神兵，随天使血脉逐阶苏醒，对深渊、亡灵与世界毁灭者具毁灭性克制。"
+    is_divinity_shard: false
+    sealed: false
+
+  - id: "relic_abyss_grimoire"
+    name: "深渊毁灭魔典"
+    kind: "holy_relic"
+    tier: 8
+    province_id: "p41_sulfur_abyss"
+    owner_civ_id: "neutral_demons"
+    power_desc: "记载禁忌深渊真名，可献祭换取恐怖战力与高阶破境捷径。"
+    is_divinity_shard: false
+    sealed: false
+
+  - id: "relic_godslayer_forge"
+    name: "矮人弑神熔炉图"
+    kind: "holy_relic"
+    tier: 8
+    province_id: "p25_ironforge_hold"
+    owner_civ_id: "neutral_dwarves"
+    power_desc: "可铸造跨阶弑神魔导炮，凡俗军团亦可重创半神与世界毁灭者。"
+    is_divinity_shard: false
+    sealed: false
+
+  - id: "relic_divinity_shard_north"
+    name: "创世神格碎片·永霜"
+    kind: "divinity_shard"
+    tier: 9
+    province_id: "p17_permafrost_tomb"
+    owner_civ_id: ""
+    power_desc: "艾瑟尔创世神格三大残片之一，太古封印中，须圣历 200 年后或 5 阶以上方可破封收归己有。"
+    is_divinity_shard: true
+    sealed: true
+
+  - id: "relic_divinity_shard_west"
+    name: "创世神格碎片·星陨"
+    kind: "divinity_shard"
+    tier: 9
+    province_id: "p19_starfall_plateau"
+    owner_civ_id: ""
+    power_desc: "艾瑟尔创世神格三大残片之一，太古封印中，须圣历 200 年后或 5 阶以上方可破封收归己有。"
+    is_divinity_shard: true
+    sealed: true
+
+  - id: "relic_divinity_shard_east"
+    name: "创世神格碎片·灰烬"
+    kind: "divinity_shard"
+    tier: 9
+    province_id: "p42_brimstone_gate"
+    owner_civ_id: ""
+    power_desc: "艾瑟尔创世神格三大残片之一，太古封印中，须圣历 200 年后或 5 阶以上方可破封收归己有。"
+    is_divinity_shard: true
+    sealed: true
+
+# ==============================================================================
+# 四档动态分层天灾与 Boss 池（铁律 1：严格锚定大陆最高阶位 continent_top_tier！）
+# ==============================================================================
+calamity_pools:
+  regional:
+    - id: "reg_beast_tide"
+      name: "蛮荒魔兽潮"
+      kind: "regional"
+      tier: 3
+      max_hp: 650
+      spawn_provinces: ["p32_blood_steppe", "p34_ancient_monolith"]
+      desc: "受地脉扰动激怒的蛮荒魔兽群席卷平原，啃噬粮仓与商道。"
+
+    - id: "reg_crimson_plague"
+      name: "猩红枯萎魔疫"
+      kind: "regional"
+      tier: 3
+      max_hp: 600
+      spawn_provinces: ["p10_whisper_fen", "p28_silver_breadbasket"]
+      desc: "沼泽毒瘴化作枯萎魔疫向周边蔓延，威胁凡人人口与农田。"
+
+    - id: "reg_abyss_rift_surge"
+      name: "幽暗魔潮暴走"
+      kind: "regional"
+      tier: 4
+      max_hp: 850
+      spawn_provinces: ["p31_shadow_caverns", "p16_twilight_gorge"]
+      desc: "地窟裂隙喷涌失控魔潮，周边城镇防线告急。"
+
+    - id: "reg_kraken_surge"
+      name: "外海深渊海兽群"
+      kind: "regional"
+      tier: 4
+      max_hp: 900
+      spawn_provinces: ["p05_tidal_strait", "p03_storm_reefs"]
+      desc: "成群深海巨章与雷鳗冲击航道，阻断西北沿海商路。"
+
+    - id: "reg_leyline_quake"
+      name: "地脉灵潮大暴走"
+      kind: "regional"
+      tier: 5
+      max_hp: 1100
+      spawn_provinces: ["p29_sunlit_crossroads", "p14_astral_ruins"]
+      desc: "艾瑟尔中央魔脉剧烈失衡，肆虐的灵能风暴撕裂行省法阵。"
+
+  epoch_lord:
+    - id: "el_bloodmoon_bonedragon"
+      name: "血月骨龙灾厄"
+      kind: "epoch_lord"
+      tier: 6
+      max_hp: 2200
+      spawn_provinces: ["p18_frost_glacier", "p16_twilight_gorge"]
+      desc: "沉眠冻土千年的六阶太古骨龙借血月苏醒，携死灵龙息掠夺北方诸国！"
+      reward_relic:
+        id: "relic_epoch_bonedragon_crown"
+        name: "血月骨龙冠髓"
+        tier: 7
+        power_desc: "斩杀血月骨龙灾厄所得的七阶龙魂秘宝，大幅强化亡灵抗性与破境底蕴。"
+        is_divinity_shard: false
+
+    - id: "el_magma_behemoth"
+      name: "熔核古巨兽"
+      kind: "epoch_lord"
+      tier: 6
+      max_hp: 2350
+      spawn_provinces: ["p42_brimstone_gate", "p23_obsidian_pass"]
+      desc: "从地心熔岩裂隙爬出的六阶熔核巨兽，所踏之处山脉焦融。"
+      reward_relic:
+        id: "relic_epoch_magma_core"
+        name: "地心熔核宝晶"
+        tier: 7
+        power_desc: "斩杀熔核古巨兽凝结的七阶炎核秘宝，赋予军团炽焰攻城威能。"
+        is_divinity_shard: false
+
+    - id: "el_abyssal_leviathan"
+      name: "深海古兽王·利维坦"
+      kind: "epoch_lord"
+      tier: 7
+      max_hp: 2700
+      spawn_provinces: ["p03_storm_reefs", "p05_tidal_strait"]
+      desc: "潜伏外海深沟的七阶深海古兽王兴起百丈狂澜，震动整个海陆沿岸！"
+      reward_relic:
+        id: "relic_epoch_leviathan_scale"
+        name: "沧溟古兽王鳞"
+        tier: 8
+        power_desc: "斩杀深海古兽王缴获的八阶沧溟圣物，镇压狂涛并加持血脉淬炼。"
+        is_divinity_shard: false
+
+  world_ender:
+    - id: "we_permafrost_legion"
+      name: "永冻古神天灾军团"
+      kind: "world_ender"
+      tier: 8
+      max_hp: 3600
+      spawn_provinces: ["p17_permafrost_tomb", "p18_frost_glacier"]
+      desc: "极北冰层下的远古霜神睁开双眼，率领百万永冻亡骸大军南下冰封艾瑟尔。"
+      reward_relic:
+        id: "relic_shard_frost_god"
+        name: "永冻古神神格碎片"
+        tier: 9
+        power_desc: "击溃永冻古神天灾军团后凝结的神性结晶，掌冰雪法则与千年寿元庇佑。"
+        is_divinity_shard: true
+
+    - id: "we_abyss_star_eater"
+      name: "深渊噬星巨兽"
+      kind: "world_ender"
+      tier: 9
+      max_hp: 4200
+      spawn_provinces: ["p03_storm_reefs", "p05_tidal_strait"]
+      desc: "从星海裂口坠落西北外海的万丈噬星巨兽，每十年吞噬周边行省魔脉与生灵。"
+      reward_relic:
+        id: "relic_shard_star_eater"
+        name: "噬星古神神格碎片"
+        tier: 10
+        power_desc: "讨伐深渊噬星巨兽掉落的十阶神格碎片，持有者叩击真神之门威力倍增！"
+        is_divinity_shard: true
+
+    - id: "we_infernal_demon_lord"
+      name: "炼狱魔神王破封"
+      kind: "world_ender"
+      tier: 9
+      max_hp: 4500
+      spawn_provinces: ["p41_sulfur_abyss", "p42_brimstone_gate"]
+      desc: "镇压于焦炎魔门万年的九阶炼狱魔神王撕裂封印，携焦土魔潮席卷东南诸国。"
+      reward_relic:
+        id: "relic_shard_infernal_throne"
+        name: "炼狱魔神权柄碎片"
+        tier: 10
+        power_desc: "斩杀炼狱魔神王所得的火狱神格权柄，令军团沐浴魔火、直指神明宝座。"
+        is_divinity_shard: true
+
+  apocalypse_god:
+    - id: "we_void_fallen_star"
+      name: "虚空堕落星神"
+      kind: "apocalypse_god"
+      tier: 10
+      max_hp: 5000
+      spawn_provinces: ["p14_astral_ruins", "p34_ancient_monolith"]
+      desc: "十阶堕落星神借坠星古迹降临人间，所过之处空间崩解、信仰枯竭，堪称终极灭世浩劫！"
+      reward_relic:
+        id: "relic_shard_void_crown"
+        name: "虚空堕落神冠"
+        tier: 10
+        power_desc: "弑杀十阶虚空堕落星神缴获的完整神格冠冕，足以让九阶半神直接点燃真神神火！"
+        is_divinity_shard: true
+
+# 兼容列表：汇总 4 位 8–10 阶灭世级 Boss（运行时严格受 continent_top_tier 与年份门控）
+world_enders:
+  - id: "we_permafrost_legion"
+    name: "永冻古神天灾军团"
+    kind: "world_ender"
+    tier: 8
+    max_hp: 3600
+    spawn_provinces: ["p17_permafrost_tomb", "p18_frost_glacier"]
+    desc: "极北冰层下的远古霜神睁开双眼，率领百万永冻亡骸大军南下冰封艾瑟尔。"
+    reward_relic:
+      id: "relic_shard_frost_god"
+      name: "永冻古神神格碎片"
+      tier: 9
+      power_desc: "击溃永冻古神天灾军团后凝结的神性结晶，掌冰雪法则与千年寿元庇佑。"
+      is_divinity_shard: true
+
+  - id: "we_abyss_star_eater"
+    name: "深渊噬星巨兽"
+    kind: "world_ender"
+    tier: 9
+    max_hp: 4200
+    spawn_provinces: ["p03_storm_reefs", "p05_tidal_strait"]
+    desc: "从星海裂口坠落西北外海的万丈噬星巨兽，每十年吞噬周边行省魔脉与生灵。"
+    reward_relic:
+      id: "relic_shard_star_eater"
+      name: "噬星古神神格碎片"
+      tier: 10
+      power_desc: "讨伐深渊噬星巨兽掉落的十阶神格碎片，持有者叩击真神之门威力倍增！"
+      is_divinity_shard: true
+
+  - id: "we_infernal_demon_lord"
+    name: "炼狱魔神王破封"
+    kind: "world_ender"
+    tier: 9
+    max_hp: 4500
+    spawn_provinces: ["p41_sulfur_abyss", "p42_brimstone_gate"]
+    desc: "镇压于焦炎魔门万年的九阶炼狱魔神王撕裂封印，携焦土魔潮席卷东南诸国。"
+    reward_relic:
+      id: "relic_shard_infernal_throne"
+      name: "炼狱魔神权柄碎片"
+      tier: 10
+      power_desc: "斩杀炼狱魔神王所得的火狱神格权柄，令军团沐浴魔火、直指神明宝座。"
+      is_divinity_shard: true
+
+  - id: "we_void_fallen_star"
+    name: "虚空堕落星神"
+    kind: "apocalypse_god"
+    tier: 10
+    max_hp: 5000
+    spawn_provinces: ["p14_astral_ruins", "p34_ancient_monolith"]
+    desc: "十阶堕落星神借坠星古迹降临人间，所过之处空间崩解、信仰枯竭，堪称终极灭世浩劫！"
+    reward_relic:
+      id: "relic_shard_void_crown"
+      name: "虚空堕落神冠"
+      tier: 10
+      power_desc: "弑杀十阶虚空堕落星神缴获的完整神格冠冕，足以让九阶半神直接点燃真神神火！"
+      is_divinity_shard: true
+
+# ==============================================================================
+# 双档模型路由（九圣女全席位，100% 兼容 participants/factory.py build_drivers）
+# ==============================================================================
+world_master:
+  pilot_model: "glm-5.4"
+  pilot_effort: ""
+  official_model: "glm-5.4"
+  official_effort: "high"
+
+participants:
+  profile: "pilot_9100"
+  gateway_url: "http://127.0.0.1:9100/v1/messages"
+  arbiter_model: "glm-5.4"
+  arbiter_effort_official: "high"
+  narrator_model: "deepseek-flash"
+  narrator_model_official: "deepseek-v4.1-flash"
+  narrator_effort_official: "high"
+  defaults:
+    temperature: 0.85
+    max_tokens: 1100
+    timeout_sec: 120
+    retries: 2
+  profiles:
+    openai_compatible:
+      gateway_url: "https://api.openai.com/v1/chat/completions"
+      api_format: "openai"
+      seats:
+        doubao:  { mode: "llm_api", official_model: "gpt-4o-mini", max_tokens: 2048, timeout_sec: 180 }
+        qwen:    { mode: "llm_api", official_model: "gpt-4o-mini", max_tokens: 2048, timeout_sec: 180 }
+        gemini:  { mode: "llm_api", official_model: "gpt-4o-mini", max_tokens: 2048, timeout_sec: 180 }
+        deepseek: { mode: "llm_api", official_model: "gpt-4o-mini", max_tokens: 2048, timeout_sec: 180 }
+        glm:     { mode: "llm_api", official_model: "gpt-4o-mini", max_tokens: 2048, timeout_sec: 180 }
+        kimi:    { mode: "llm_api", official_model: "gpt-4o-mini", max_tokens: 2048, timeout_sec: 180 }
+        grok:    { mode: "llm_api", official_model: "gpt-4o-mini", max_tokens: 2048, timeout_sec: 180 }
+        claude:  { mode: "llm_api", official_model: "gpt-4o-mini", max_tokens: 2048, timeout_sec: 180 }
+        sol:     { mode: "llm_api", official_model: "gpt-4o-mini", max_tokens: 2048, timeout_sec: 180 }
+    anthropic_compatible:
+      gateway_url: "https://api.anthropic.com/v1/messages"
+      api_format: "anthropic"
+      seats:
+        doubao:  { mode: "llm_api", official_model: "claude-sonnet-4-20250514", max_tokens: 2048, timeout_sec: 180 }
+        qwen:    { mode: "llm_api", official_model: "claude-sonnet-4-20250514", max_tokens: 2048, timeout_sec: 180 }
+        gemini:  { mode: "llm_api", official_model: "claude-sonnet-4-20250514", max_tokens: 2048, timeout_sec: 180 }
+        deepseek: { mode: "llm_api", official_model: "claude-sonnet-4-20250514", max_tokens: 2048, timeout_sec: 180 }
+        glm:     { mode: "llm_api", official_model: "claude-sonnet-4-20250514", max_tokens: 2048, timeout_sec: 180 }
+        kimi:    { mode: "llm_api", official_model: "claude-sonnet-4-20250514", max_tokens: 2048, timeout_sec: 180 }
+        grok:    { mode: "llm_api", official_model: "claude-sonnet-4-20250514", max_tokens: 2048, timeout_sec: 180 }
+        claude:  { mode: "llm_api", official_model: "claude-sonnet-4-20250514", max_tokens: 2048, timeout_sec: 180 }
+        sol:     { mode: "llm_api", official_model: "claude-sonnet-4-20250514", max_tokens: 2048, timeout_sec: 180 }
+    pilot_9100:
+      seats:
+        doubao:
+          mode: "llm_api"
+          pilot_model: "deepseek-flash"
+          model: "deepseek-flash"
+        qwen:
+          mode: "llm_api"
+          pilot_model: "deepseek-flash"
+          model: "deepseek-flash"
+        gemini:
+          mode: "llm_api"
+          pilot_model: "deepseek-flash"
+          model: "deepseek-flash"
+        deepseek:
+          mode: "llm_api"
+          pilot_model: "deepseek-flash"
+          model: "deepseek-flash"
+        glm:
+          mode: "llm_api"
+          pilot_model: "glm-5.4"
+          model: "glm-5.4"
+        kimi:
+          mode: "llm_api"
+          pilot_model: "deepseek-flash"
+          model: "deepseek-flash"
+        grok:
+          mode: "llm_api"
+          pilot_model: "deepseek-flash"
+          model: "deepseek-flash"
+        claude:
+          mode: "llm_api"
+          pilot_model: "deepseek-flash"
+          model: "deepseek-flash"
+        sol:
+          mode: "llm_api"
+          pilot_model: "deepseek-flash"
+          model: "deepseek-flash"
+    official_cast:
+      seats:
+        qwen:
+          mode: "doubao_work"
+          official_model: "Qwen 4 Max"
+          effort: "高"
+          port: 19841
+          timeout_sec: 240
+          retries: 2
+        sol:
+          mode: "agent_cli"
+          cli_provider: "codex"
+          official_model: "gpt-6.2-sol"
+          effort: "high"
+          timeout_sec: 240
+          retries: 2
+          no_tools_hint: true
+          # Optional proxy overrides if your local environment requires a proxy:
+          # env_overrides:
+          #   HTTP_PROXY: "http://127.0.0.1:7890"
+          #   HTTPS_PROXY: "http://127.0.0.1:7890"
+        gemini:
+          mode: "agent_cli"
+          cli_provider: "agy"
+          official_model: "gemini-4-neon-high"
+          effort: "high"
+          timeout_sec: 240
+          retries: 2
+          no_tools_hint: true
+          # env_overrides:
+          #   HTTP_PROXY: "http://127.0.0.1:7890"
+          #   HTTPS_PROXY: "http://127.0.0.1:7890"
+        claude:
+          mode: "llm_api"
+          official_model: "claude-opus-5-5"
+          effort: "high"
+          max_tokens: 2048
+          timeout_sec: 180
+        deepseek:
+          mode: "llm_api"
+          official_model: "deepseek-v4.1-flash"
+          effort: "high"
+          max_tokens: 2048
+          timeout_sec: 180
+        glm:
+          mode: "llm_api"
+          official_model: "glm-5.4"
+          effort: "high"
+          max_tokens: 2048
+          timeout_sec: 180
+        kimi:
+          mode: "llm_api"
+          official_model: "k3.1-pro"
+          effort: "high"
+          max_tokens: 4096
+          timeout_sec: 240
+        grok:
+          mode: "llm_api"
+          official_model: "grok-4.7"
+          effort: "high"
+          max_tokens: 2048
+          timeout_sec: 180
+        doubao:
+          mode: "llm_api"
+          official_model: "doubao-seed-2.1-pro"
+          effort: "high"
+          max_tokens: 2048
+          timeout_sec: 180

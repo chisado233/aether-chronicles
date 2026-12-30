@@ -1,0 +1,35 @@
+# Simulation outputs & real match archives (never commit run data!)
+runs/
+rollback_backups/
+sandboxes/
+.doubao_work_sandbox/
+
+# Video production / private creative workspaces
+video_*/
+
+# Environment & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+api_key.txt
+
+# Python & Node artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+node_modules/
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
